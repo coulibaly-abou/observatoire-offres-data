@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.0.0/schema.json",
+  "pageOrder": [
+    "vue_ensemble",
+    "competences",
+    "geographie",
+    "offres",
+    "qualite"
+  ],
+  "activePageName": "vue_ensemble"
+}

@@ -1,0 +1,115 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "name": "94acfe1b0f5be79b85a4",
+  "position": {
+    "x": 628,
+    "y": 84,
+    "z": 11000,
+    "height": 384,
+    "width": 636,
+    "tabOrder": 11000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_lieu"
+                    }
+                  },
+                  "Property": "Département"
+                }
+              },
+              "queryRef": "dim_lieu.Département"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "dim_lieu"
+                    }
+                  },
+                  "Property": "Ville"
+                }
+              },
+              "queryRef": "dim_lieu.Ville"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_offre"
+                    }
+                  },
+                  "Property": "Offres"
+                }
+              },
+              "queryRef": "fait_offre.Offres"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "fait_offre"
+                    }
+                  },
+                  "Property": "Alternances"
+                }
+              },
+              "queryRef": "fait_offre.Alternances"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "fait_offre"
+                  }
+                },
+                "Property": "Offres"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Détail par ville'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

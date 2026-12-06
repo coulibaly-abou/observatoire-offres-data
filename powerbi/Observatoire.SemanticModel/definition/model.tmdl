@@ -1,0 +1,19 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	discourageImplicitMeasures
+	sourceQueryCulture: fr-FR
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation PBI_QueryOrder = ["Serveur", "Base", "fait_offre", "dim_lieu", "dim_competence", "pont_offre_competence", "dim_date", "journal_chargement"]
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table fait_offre
+ref table dim_lieu
+ref table dim_competence
+ref table pont_offre_competence
+ref table dim_date
+ref table journal_chargement

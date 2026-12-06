@@ -1,0 +1,9 @@
+expression Serveur = "localhost:5433" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3a4e271b-ab84-51c7-bbfd-8574324c0cc8
+
+	annotation PBI_ResultType = Text
+
+expression Base = "n8n" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 9bca29e8-2691-532a-85cf-92019faea872
+
+	annotation PBI_ResultType = Text

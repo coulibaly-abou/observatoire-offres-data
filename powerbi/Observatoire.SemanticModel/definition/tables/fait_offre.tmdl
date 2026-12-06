@@ -1,0 +1,197 @@
+table fait_offre
+	lineageTag: 9a7fab22-dd0a-576d-b1d4-d466310d64f6
+
+	measure 'Offres' = COUNTROWS('fait_offre')
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: 642d8e8b-8931-5e79-93bf-1852a6fa6ffc
+
+	measure 'Alternances' = CALCULATE([Offres], 'fait_offre'[Contrat] = "Alternance")
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: fb0d492c-e6c6-5bc1-965e-02437ce2ba2d
+
+	measure 'Stages' = CALCULATE([Offres], 'fait_offre'[Contrat] = "Stage")
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: 2f62554d-1a55-5b74-ba7b-5ac4c6ddeed9
+
+	measure 'Part d''alternance' = DIVIDE([Alternances], [Offres])
+		formatString: 0.0 %
+		displayFolder: Volumes
+		lineageTag: ce3268c9-3209-5fec-97ce-befc39a85978
+
+	measure 'Entreprises' = DISTINCTCOUNT('fait_offre'[Entreprise])
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: 693b1281-5267-5384-b764-cb0dc9e252f7
+
+	measure 'Offres des 7 derniers jours' = CALCULATE([Offres], 'fait_offre'[Date de publication] >= TODAY() - 6)
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: ab77c0e2-7c79-5437-9378-ac0dc0237e09
+
+	measure 'Arrivées sur 24 h' = CALCULATE([Offres], 'fait_offre'[Arrivée le] >= NOW() - 1)
+		formatString: #,##0
+		displayFolder: Volumes
+		lineageTag: bd1458e3-ed2d-5891-98f9-66af51729541
+
+	measure 'Offres citant la compétence' = DISTINCTCOUNT('pont_offre_competence'[offre_id])
+		formatString: #,##0
+		displayFolder: Compétences
+		lineageTag: fd3498bf-0350-53eb-b1b5-eba595f2c91d
+
+	measure 'Offres analysables' = CALCULATE([Offres], 'fait_offre'[Nb compétences] > 0, REMOVEFILTERS('dim_competence'))
+		formatString: #,##0
+		displayFolder: Compétences
+		lineageTag: 38aa234e-f57a-5eae-a59f-56e0f3182068
+
+	measure 'Part des offres analysables' = DIVIDE([Offres citant la compétence], [Offres analysables])
+		formatString: 0 %
+		displayFolder: Compétences
+		lineageTag: b9019ffd-ce39-5966-8a95-80de6a5615e8
+
+	measure 'Taux de localisation' = DIVIDE(CALCULATE([Offres], 'dim_lieu'[Région] <> "Non précisé"), [Offres])
+		formatString: 0 %
+		displayFolder: Qualité
+		lineageTag: 1603241a-44ec-5d7c-af3c-43082767cf2d
+
+	measure 'Part avec description' = DIVIDE(CALCULATE([Offres], 'fait_offre'[Avec description] = TRUE()), [Offres])
+		formatString: 0 %
+		displayFolder: Qualité
+		lineageTag: daf45aac-07b8-57ef-b4ba-6a2bdb35b219
+
+	measure 'Part avec compétences' = DIVIDE(CALCULATE([Offres], 'fait_offre'[Nb compétences] > 0), [Offres])
+		formatString: 0 %
+		displayFolder: Qualité
+		lineageTag: dddbf741-8efe-5cd8-a47c-91b2d2f06d62
+
+	measure 'Dernier chargement' = MAX('journal_chargement'[Exécution])
+		formatString: dd/MM HH:mm
+		displayFolder: Qualité
+		lineageTag: 1032b110-b94c-5966-b8f4-b927aff96b55
+
+	column offre_id
+		dataType: string
+		isHidden
+		lineageTag: 74fa4606-b36e-5d37-9c77-a96643bac538
+		summarizeBy: none
+		sourceColumn: offre_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Intitulé'
+		dataType: string
+		lineageTag: 5ddca149-4d92-5f34-9d8d-c126fd7ff670
+		summarizeBy: none
+		sourceColumn: titre
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Métier'
+		dataType: string
+		lineageTag: 8426a82d-5578-54c3-a84f-9bd7646e3650
+		summarizeBy: none
+		sourceColumn: metier
+
+		annotation SummarizationSetBy = Automatic
+
+	column Contrat
+		dataType: string
+		lineageTag: 0477bb75-d6ed-599f-9a5b-a34b6bce162c
+		summarizeBy: none
+		sourceColumn: type_contrat
+
+		annotation SummarizationSetBy = Automatic
+
+	column contrat_brut
+		dataType: string
+		isHidden
+		lineageTag: 5760762f-c91b-513e-9ecd-cfed6f426867
+		summarizeBy: none
+		sourceColumn: contrat_brut
+
+		annotation SummarizationSetBy = Automatic
+
+	column Source
+		dataType: string
+		lineageTag: 3129e81c-c421-590d-9f15-09a9adf657a0
+		summarizeBy: none
+		sourceColumn: source
+
+		annotation SummarizationSetBy = Automatic
+
+	column Entreprise
+		dataType: string
+		lineageTag: dc803232-b769-5fd0-9983-c470f4f95b68
+		summarizeBy: none
+		sourceColumn: entreprise
+
+		annotation SummarizationSetBy = Automatic
+
+	column lieu_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: fb8b49a3-66fa-5ffa-b87c-9d2b8bae0811
+		summarizeBy: none
+		sourceColumn: lieu_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Date de publication'
+		dataType: dateTime
+		formatString: dd/MM/yyyy
+		lineageTag: e34c03f1-891c-5f3d-b32d-e297a15392df
+		summarizeBy: none
+		sourceColumn: date_publication
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column 'Arrivée le'
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: 5ee7cf1b-7d42-5697-a17a-fe9177c58f86
+		summarizeBy: none
+		sourceColumn: collectee_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avec description'
+		dataType: boolean
+		lineageTag: 145b3b55-4997-5b8b-9e31-4a770c9680ce
+		summarizeBy: none
+		sourceColumn: a_description
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nb compétences'
+		dataType: int64
+		formatString: 0
+		lineageTag: e444bda2-b862-58fb-809f-5d07950f9f35
+		summarizeBy: none
+		sourceColumn: nb_competences
+
+		annotation SummarizationSetBy = Automatic
+
+	column Lien
+		dataType: string
+		dataCategory: WebUrl
+		lineageTag: c78cb4d1-c0a1-555d-88a8-1f491bd8f0e2
+		summarizeBy: none
+		sourceColumn: lien
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fait_offre = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Donnees = Source{[Schema="observatoire",Item="fait_offre"]}[Data]
+				in
+				    Donnees
+
+	annotation PBI_ResultType = Table

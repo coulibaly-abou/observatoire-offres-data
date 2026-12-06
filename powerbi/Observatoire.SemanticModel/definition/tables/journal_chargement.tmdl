@@ -1,0 +1,77 @@
+table journal_chargement
+	lineageTag: 7bfd5175-f322-548b-9c5c-4b368d4b12b8
+
+	column execution_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: ebf28cfd-f152-5b30-9cd4-3cc10fc8477d
+		summarizeBy: none
+		sourceColumn: execution_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Exécution'
+		dataType: dateTime
+		formatString: dd/MM/yyyy HH:mm
+		lineageTag: ac566453-5acb-56e8-bbd3-dc5e381907e6
+		summarizeBy: none
+		sourceColumn: charge_le
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Offres chargées'
+		dataType: int64
+		formatString: 0
+		lineageTag: d81456b0-57ba-5419-bc45-891a6f995fd8
+		summarizeBy: none
+		sourceColumn: nb_offres
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Nouvelles (24 h)'
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b4f0afc-1956-567e-b01d-58f1c5e3e9e6
+		summarizeBy: none
+		sourceColumn: nb_nouvelles_24h
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Localisées'
+		dataType: int64
+		formatString: 0
+		lineageTag: b4bfaa11-5b8e-5694-8e6e-665bfe52f9b4
+		summarizeBy: none
+		sourceColumn: nb_lieux_identifies
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Avec compétences'
+		dataType: int64
+		formatString: 0
+		lineageTag: 82bfba34-196c-50a5-bea1-7dad13948c14
+		summarizeBy: none
+		sourceColumn: nb_avec_competences
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Durée (s)'
+		dataType: double
+		formatString: 0.0
+		lineageTag: 29ea7c27-4941-5be4-8e5d-78eb686aca48
+		summarizeBy: none
+		sourceColumn: duree_secondes
+
+		annotation SummarizationSetBy = Automatic
+
+	partition journal_chargement = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Donnees = Source{[Schema="observatoire",Item="journal_chargement"]}[Data]
+				in
+				    Donnees
+
+	annotation PBI_ResultType = Table

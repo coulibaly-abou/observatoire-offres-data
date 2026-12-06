@@ -1,0 +1,9 @@
+.env
+config/
+logs/
+__pycache__/
+.pytest_cache/
+*.pyc
+# Power BI : cache local et paramètres personnels
+powerbi/**/.pbi/
+.ruff_cache/

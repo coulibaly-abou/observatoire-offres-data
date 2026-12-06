@@ -1,0 +1,141 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "name": "332ff4fe7468e00bd009",
+  "position": {
+    "x": 16,
+    "y": 206,
+    "z": 14000,
+    "height": 506,
+    "width": 760,
+    "tabOrder": 14000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargement"
+                    }
+                  },
+                  "Property": "Exécution"
+                }
+              },
+              "queryRef": "journal_chargement.Exécution"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargement"
+                    }
+                  },
+                  "Property": "Offres chargées"
+                }
+              },
+              "queryRef": "journal_chargement.Offres chargées"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargement"
+                    }
+                  },
+                  "Property": "Nouvelles (24 h)"
+                }
+              },
+              "queryRef": "journal_chargement.Nouvelles (24 h)"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargement"
+                    }
+                  },
+                  "Property": "Localisées"
+                }
+              },
+              "queryRef": "journal_chargement.Localisées"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargement"
+                    }
+                  },
+                  "Property": "Avec compétences"
+                }
+              },
+              "queryRef": "journal_chargement.Avec compétences"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "journal_chargement"
+                    }
+                  },
+                  "Property": "Durée (s)"
+                }
+              },
+              "queryRef": "journal_chargement.Durée (s)"
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Column": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "journal_chargement"
+                  }
+                },
+                "Property": "Exécution"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "drillFilterOtherVisuals": true,
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Historique des exécutions'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

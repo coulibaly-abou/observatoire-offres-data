@@ -1,0 +1,33 @@
+table pont_offre_competence
+	isHidden
+	lineageTag: 816cf90e-4ed5-526d-bc9d-1c817d07709d
+
+	column offre_id
+		dataType: string
+		isHidden
+		lineageTag: ecbad51e-b3ba-5e49-ada7-11f716112171
+		summarizeBy: none
+		sourceColumn: offre_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column competence_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 313861c7-e198-55dc-b9a0-5d8d2bfbd533
+		summarizeBy: none
+		sourceColumn: competence_id
+
+		annotation SummarizationSetBy = Automatic
+
+	partition pont_offre_competence = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Donnees = Source{[Schema="observatoire",Item="pont_offre_competence"]}[Data]
+				in
+				    Donnees
+
+	annotation PBI_ResultType = Table

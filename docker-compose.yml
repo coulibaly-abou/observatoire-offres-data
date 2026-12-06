@@ -1,0 +1,41 @@
+# Airflow (mode standalone, un seul conteneur) branché sur le PostgreSQL du projet n8n.
+# Lancement : .\initialiser.ps1 (première fois), puis docker compose up -d / stop.
+services:
+  airflow:
+    image: apache/airflow:3.4.0
+    command: standalone
+    restart: unless-stopped
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__CORE__DEFAULT_TIMEZONE: Europe/Paris
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "False"
+      AIRFLOW__DATABASE__SQL_ALCHEMY_CONN: postgresql+psycopg2://airflow_meta:${MDP_AIRFLOW_META:?}@postgres:5432/airflow_meta
+      AIRFLOW_CONN_OBSERVATOIRE_PG: postgresql://airflow_etl:${MDP_AIRFLOW_ETL:?}@postgres:5432/${BASE_OFFRES:?}
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_USERS: admin:admin
+      AIRFLOW__CORE__SIMPLE_AUTH_MANAGER_PASSWORDS_FILE: /opt/airflow/config/mots_de_passe.json
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./sql:/opt/airflow/sql:ro
+      - ./logs:/opt/airflow/logs
+      - ./config:/opt/airflow/config
+    ports:
+      - "8085:8080"   # interface Airflow : http://localhost:8085
+    networks:
+      - n8n
+
+  # Relais vers le PostgreSQL de n8n pour Power BI : le port 5432 de Windows est déjà
+  # pris par des PostgreSQL installés localement, d'où le port 5433.
+  relais-postgres:
+    image: alpine/socat:1.8.0.3
+    command: TCP-LISTEN:5432,fork,reuseaddr TCP:postgres:5432
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5433:5432"
+    networks:
+      - n8n
+
+networks:
+  n8n:
+    external: true
+    name: n8n-docker_default

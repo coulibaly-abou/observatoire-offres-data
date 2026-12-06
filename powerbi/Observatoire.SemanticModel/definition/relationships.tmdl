@@ -1,0 +1,16 @@
+relationship 2db3a560-4595-51b7-9a3b-3ae358402f67
+	fromColumn: fait_offre.lieu_id
+	toColumn: dim_lieu.lieu_id
+
+relationship 37cf2373-a527-56fb-a36c-8cea7f8489ac
+	fromColumn: fait_offre.'Date de publication'
+	toColumn: dim_date.Date
+
+relationship 4d8b80f1-c30e-5126-872d-4b0ec9f6183c
+	crossFilteringBehavior: bothDirections
+	fromColumn: pont_offre_competence.offre_id
+	toColumn: fait_offre.offre_id
+
+relationship 01a1245e-616b-5ae0-8342-10eaa54cf2a4
+	fromColumn: pont_offre_competence.competence_id
+	toColumn: dim_competence.competence_id

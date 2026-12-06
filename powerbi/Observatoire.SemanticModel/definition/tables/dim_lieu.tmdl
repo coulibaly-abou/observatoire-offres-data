@@ -1,0 +1,55 @@
+table dim_lieu
+	lineageTag: 92c8df2a-94c5-537d-bd69-b841013613af
+
+	column lieu_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 6c366ae6-49ed-5541-b402-c47dbbda4d70
+		summarizeBy: none
+		sourceColumn: lieu_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column Ville
+		dataType: string
+		lineageTag: 67a26320-4a80-5b01-b8a0-59c62a8d8bb3
+		summarizeBy: none
+		sourceColumn: ville
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'N° département'
+		dataType: string
+		lineageTag: 01b5b4e9-3f3f-5466-be8a-5f99b2baa140
+		summarizeBy: none
+		sourceColumn: code_departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Département'
+		dataType: string
+		lineageTag: 8a1a0fe4-8092-5542-be29-74ab0c73e2a7
+		summarizeBy: none
+		sourceColumn: departement
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Région'
+		dataType: string
+		lineageTag: c04db9b1-3ab5-5e4e-9783-40857425ee7b
+		summarizeBy: none
+		sourceColumn: region
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_lieu = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Donnees = Source{[Schema="observatoire",Item="dim_lieu"]}[Data]
+				in
+				    Donnees
+
+	annotation PBI_ResultType = Table

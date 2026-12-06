@@ -1,0 +1,44 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/1.6.0/schema.json",
+  "name": "57dc3f7b1e085f4f820a",
+  "position": {
+    "x": 16,
+    "y": 10,
+    "z": 0,
+    "height": 58,
+    "width": 250,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "image",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "imageUrl": {
+              "expr": {
+                "Literal": {
+                  "Value": "'data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHdpZHRoPSc1MjAnIGhlaWdodD0nMTIwJyB2aWV3Qm94PScwIDAgNTIwIDEyMCc+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0nZycgeDE9JzAnIHkxPScwJyB4Mj0nMScgeTI9JzEnPgo8c3RvcCBvZmZzZXQ9JzAnIHN0b3AtY29sb3I9JyMzOEJERjgnLz48c3RvcCBvZmZzZXQ9JzEnIHN0b3AtY29sb3I9JyNGNDNGNUUnLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3QgeD0nNicgeT0nMTAnIHdpZHRoPScxMDAnIGhlaWdodD0nMTAwJyByeD0nMjQnIGZpbGw9J3VybCgjZyknLz4KPHRleHQgeD0nNTYnIHk9Jzc2JyB0ZXh0LWFuY2hvcj0nbWlkZGxlJyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsJyBmb250LXdlaWdodD0nNzAwJyBmb250LXNpemU9JzQ0JyBmaWxsPScjRkZGRkZGJz5BQzwvdGV4dD4KPHRleHQgeD0nMTI4JyB5PSc1OCcgZm9udC1mYW1pbHk9J1NlZ29lIFVJLCBBcmlhbCcgZm9udC13ZWlnaHQ9JzcwMCcgZm9udC1zaXplPSczOCcgZmlsbD0nI0UyRThGMCc+Q291bGliYWx5PC90ZXh0Pgo8dGV4dCB4PScxMzAnIHk9Jzk0JyBmb250LWZhbWlseT0nU2Vnb2UgVUksIEFyaWFsJyBmb250LXNpemU9JzI0JyBmaWxsPScjOTRBM0I4Jz5SZWNoZXJjaGUgZOKAmWFsdGVybmFuY2UgZGF0YTwvdGV4dD4KPC9zdmc+'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "imageScaling": [
+        {
+          "properties": {
+            "imageScalingType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Fit'"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  }
+}

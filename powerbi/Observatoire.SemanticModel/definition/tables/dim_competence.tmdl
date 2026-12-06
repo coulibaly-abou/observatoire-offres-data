@@ -1,0 +1,39 @@
+table dim_competence
+	lineageTag: cc44ff3e-4d51-5f89-89bc-72ff541a0e3d
+
+	column competence_id
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 8460d10d-2d2c-5832-bf3f-a928c2c957ce
+		summarizeBy: none
+		sourceColumn: competence_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Compétence'
+		dataType: string
+		lineageTag: 592be202-dd5f-58b2-bd47-e4960ca4bc10
+		summarizeBy: none
+		sourceColumn: competence
+
+		annotation SummarizationSetBy = Automatic
+
+	column Famille
+		dataType: string
+		lineageTag: b6066324-3700-5cd3-afba-bd24f431d523
+		summarizeBy: none
+		sourceColumn: categorie
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_competence = m
+		mode: directQuery
+		source =
+				let
+				    Source = PostgreSQL.Database(Serveur, Base),
+				    Donnees = Source{[Schema="observatoire",Item="dim_competence"]}[Data]
+				in
+				    Donnees
+
+	annotation PBI_ResultType = Table
